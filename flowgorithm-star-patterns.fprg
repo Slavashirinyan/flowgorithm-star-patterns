@@ -4,9 +4,9 @@
         <attribute name="name" value="flowgorithm-star-patterns"/>
         <attribute name="authors" value="Shirinyan-Vyacheslav"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-15 03:27:43 "/>
+        <attribute name="saved" value="2026-12-15 03:38:36 "/>
         <attribute name="created" value="U2hpcmlueWFuLVZ5YWNoZXNsYXY7UEMtMTQ7MjAyNi0xMi0xNTsiMDM6MTY6MjMgIjszNTIy"/>
-        <attribute name="edited" value="U2hpcmlueWFuLVZ5YWNoZXNsYXY7UEMtMTQ7MjAyNi0xMi0xNTsiMDM6Mjc6NDMgIjsxOzM2MzQ="/>
+        <attribute name="edited" value="U2hpcmlueWFuLVZ5YWNoZXNsYXY7UEMtMTQ7MjAyNi0xMi0xNTsiMDM6Mzg6MzYgIjsyOzM2Mzk="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -14,12 +14,34 @@
             <declare name="shape, n, i, j" type="Integer" array="False" size=""/>
             <declare name="line" type="String" array="False" size=""/>
             <input variable="shape"/>
+            <while expression="shape &lt; 1 or shape &gt; 4">
+                <output expression="&quot;&#1053;&#1077;&#1090; &#1090;&#1072;&#1082;&#1086;&#1075;&#1086; &#1091;&#1079;&#1086;&#1088;&#1072;&quot;" newline="True"/>
+                <input variable="shape"/>
+            </while>
             <input variable="n"/>
+            <while expression="n &lt; 1 or n &gt; 20">
+                <output expression="&quot;&#1056;&#1072;&#1079;&#1084;&#1077;&#1088; &#1086;&#1090; 1 &#1076;&#1086; 20&quot;" newline="True"/>
+                <input variable="n"/>
+            </while>
             <for variable="i" start="1" end="n" direction="inc" step="1">
                 <assign variable="line" expression="&quot;&quot;"/>
-                <for variable="j" start="1" end="n" direction="inc" step="1">
-                    <assign variable="line" expression="line &amp; &quot;*&quot;"/>
-                </for>
+                <if expression="shape ==1">
+                    <then>
+                        <for variable="j" start="1" end="n" direction="inc" step="1">
+                            <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                        </for>
+                    </then>
+                    <else>
+                        <if expression="shape==2">
+                            <then>
+                                <for variable="j" start="1" end="i" direction="inc" step="1">
+                                    <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                </for>
+                            </then>
+                            <else/>
+                        </if>
+                    </else>
+                </if>
                 <output expression="line" newline="True"/>
             </for>
         </body>
