@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <flowgorithm fileversion="4.2">
     <attributes>
         <attribute name="name" value="flowgorithm-star-patterns"/>
@@ -15,12 +15,12 @@
             <declare name="line" type="String" array="False" size=""/>
             <input variable="shape"/>
             <while expression="shape &lt; 1 or shape &gt; 4">
-                <output expression="&quot;&#1053;&#1077;&#1090; &#1090;&#1072;&#1082;&#1086;&#1075;&#1086; &#1091;&#1079;&#1086;&#1088;&#1072;&quot;" newline="True"/>
+                <output expression="&quot;Нет такого узора&quot;" newline="True"/>
                 <input variable="shape"/>
             </while>
             <input variable="n"/>
             <while expression="n &lt; 1 or n &gt; 20">
-                <output expression="&quot;&#1056;&#1072;&#1079;&#1084;&#1077;&#1088; &#1086;&#1090; 1 &#1076;&#1086; 20&quot;" newline="True"/>
+                <output expression="&quot;Размер от 1 до 20&quot;" newline="True"/>
                 <input variable="n"/>
             </while>
             <for variable="i" start="1" end="n" direction="inc" step="1">
@@ -43,21 +43,19 @@
                                     <then>
                                         <for variable="j" start="1" end="n-i" direction="inc" step="1">
                                             <assign variable="line" expression="line &amp; &quot; &quot;"/>
-                                            <for variable="j" start="1" end="2 * i -1" direction="inc" step="1">
+                                            </for>
+                                    <for variable="j" start="1" end="2 * i -1" direction="inc" step="1">
                                                 <assign variable="line" expression="line &amp; &quot;*&quot;"/>
                                             </for>
-                                        </for>
-                                    </then>
+                                        </then>
                                     <else>
                                         <if expression="shape ==4">
                                             <then>
-                                                <if expression="i ==1 or i== n-n">
+                                                <if expression="i == 1 or i == n">
                                                     <then>
-                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/>
-                                                    </then>
+                                                        <for variable="j" start="1" end="n" direction="inc" step="1"><assign variable="line" expression="line &amp; &quot;*&quot;"/></for></then>
                                                     <else>
-                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/>
-                                                    </else>
+                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/><for variable="j" start="1" end="n - 2" direction="inc" step="1"><assign variable="line" expression="line &amp; &quot; &quot;"/></for><assign variable="line" expression="line &amp; &quot;*&quot;"/></else>
                                                 </if>
                                             </then>
                                             <else>
