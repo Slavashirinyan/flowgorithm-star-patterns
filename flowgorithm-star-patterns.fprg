@@ -1,26 +1,29 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0"?>
 <flowgorithm fileversion="4.2">
     <attributes>
         <attribute name="name" value="flowgorithm-star-patterns"/>
         <attribute name="authors" value="Shirinyan-Vyacheslav"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-15 03:57:48 "/>
+        <attribute name="saved" value="2026-12-22 02:44:23 "/>
         <attribute name="created" value="U2hpcmlueWFuLVZ5YWNoZXNsYXY7UEMtMTQ7MjAyNi0xMi0xNTsiMDM6MTY6MjMgIjszNTIy"/>
         <attribute name="edited" value="U2hpcmlueWFuLVZ5YWNoZXNsYXY7UEMtMTQ7MjAyNi0xMi0xNTsiMDM6NTc6NDggIjszOzM2NDQ="/>
+        <attribute name="edited" value="U2hpcmlueWFuLVZ5YWNoZXNsYXY7UEMtMTU7MjAyNi0xMi0yMjsiMDI6NDQ6MjMgIjsxOzM2Mjk="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
             <declare name="shape, n, i, j" type="Integer" array="False" size=""/>
             <declare name="line" type="String" array="False" size=""/>
+            <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1092;&#1080;&#1075;&#1091;&#1088;&#1091;: 1 - &#1082;&#1074;&#1072;&#1076;&#1088;&#1072;&#1090;, 2 - &#1090;&#1088;&#1077;&#1091;&#1075;&#1086;&#1083;&#1100;&#1085;&#1080;&#1082;, 3 - &#1087;&#1080;&#1088;&#1072;&#1084;&#1080;&#1076;&#1072;, 4 - &#1082;&#1074;&#1072;&#1076;&#1088;&#1072;&#1090; &#1080;&#1079; &#1087;&#1088;&#1086;&#1073;&#1077;&#1083;&#1086;&#1074;&quot;" newline="True"/>
             <input variable="shape"/>
             <while expression="shape &lt; 1 or shape &gt; 4">
-                <output expression="&quot;Нет такого узора&quot;" newline="True"/>
+                <output expression="&quot;&#1053;&#1077;&#1090; &#1090;&#1072;&#1082;&#1086;&#1075;&#1086; &#1091;&#1079;&#1086;&#1088;&#1072;&quot;" newline="True"/>
                 <input variable="shape"/>
             </while>
+            <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1088;&#1072;&#1079;&#1084;&#1077;&#1088; &#1092;&#1080;&#1075;&#1091;&#1088;&#1099; &#1086;&#1090; 1 &#1076;&#1086; 20:&quot;" newline="True"/>
             <input variable="n"/>
             <while expression="n &lt; 1 or n &gt; 20">
-                <output expression="&quot;Размер от 1 до 20&quot;" newline="True"/>
+                <output expression="&quot;&#1056;&#1072;&#1079;&#1084;&#1077;&#1088; &#1086;&#1090; 1 &#1076;&#1086; 20&quot;" newline="True"/>
                 <input variable="n"/>
             </while>
             <for variable="i" start="1" end="n" direction="inc" step="1">
@@ -43,19 +46,27 @@
                                     <then>
                                         <for variable="j" start="1" end="n-i" direction="inc" step="1">
                                             <assign variable="line" expression="line &amp; &quot; &quot;"/>
-                                            </for>
-                                    <for variable="j" start="1" end="2 * i -1" direction="inc" step="1">
-                                                <assign variable="line" expression="line &amp; &quot;*&quot;"/>
-                                            </for>
-                                        </then>
+                                        </for>
+                                        <for variable="j" start="1" end="2 * i -1" direction="inc" step="1">
+                                            <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                        </for>
+                                    </then>
                                     <else>
                                         <if expression="shape ==4">
                                             <then>
                                                 <if expression="i == 1 or i == n">
                                                     <then>
-                                                        <for variable="j" start="1" end="n" direction="inc" step="1"><assign variable="line" expression="line &amp; &quot;*&quot;"/></for></then>
+                                                        <for variable="j" start="1" end="n" direction="inc" step="1">
+                                                            <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                                        </for>
+                                                    </then>
                                                     <else>
-                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/><for variable="j" start="1" end="n - 2" direction="inc" step="1"><assign variable="line" expression="line &amp; &quot; &quot;"/></for><assign variable="line" expression="line &amp; &quot;*&quot;"/></else>
+                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                                        <for variable="j" start="1" end="n - 2" direction="inc" step="1">
+                                                            <assign variable="line" expression="line &amp; &quot; &quot;"/>
+                                                        </for>
+                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                                    </else>
                                                 </if>
                                             </then>
                                             <else>
